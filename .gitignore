@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# Cached graph data
+backend/cache/
+*.pkl
+*.graphml
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reference files (not part of project)
+ui.txt
+project.txt
+DOCUMENTATION.md
+Detailed_Project_Report.md
+ALGORITHMS_CODE_GUIDE.md
+README.md

@@ -1,0 +1,568 @@
+/* ══════════════════════════════════════════════════════
+   GovtDashboard — NDRF Command Center
+   ══════════════════════════════════════════════════════ */
+
+.govt-dashboard {
+  min-height: 100vh;
+  background: #0B0F1A;
+  color: #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--navbar-height);
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.govt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #0F1729;
+  border-bottom: 1px solid #1E293B;
+  flex-wrap: wrap;
+}
+
+.govt-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #38BDF8;
+}
+
+.govt-title svg { color: #38BDF8; }
+
+.govt-title h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #E2E8F0;
+  margin: 0;
+}
+
+.govt-title p {
+  font-size: 0.75rem;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.govt-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* WebSocket status badge */
+.ws-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: #1E293B;
+  color: #94A3B8;
+  border: 1px solid #334155;
+}
+
+.ws-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748B;
+}
+
+.ws-dot.live {
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.25);
+  animation: ws-pulse 2s infinite;
+}
+
+.ws-dot.offline { background: #EF4444; }
+.ws-dot.connecting { background: #F59E0B; animation: ws-pulse 1s infinite; }
+
+@keyframes ws-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.stat-chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.stat-chip.red { background: rgba(239,68,68,0.15); color: #EF4444; border: 1px solid rgba(239,68,68,0.3); }
+.stat-chip.amber { background: rgba(245,158,11,0.15); color: #F59E0B; border: 1px solid rgba(245,158,11,0.3); }
+
+/* ── Layout ─────────────────────────────────────────── */
+.govt-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  flex: 1;
+  min-height: calc(100vh - var(--navbar-height) - 64px);
+  overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.govt-sidebar {
+  background: #0F1729;
+  border-right: 1px solid #1E293B;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: calc(100vh - var(--navbar-height) - 64px);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #1E293B;
+}
+
+.sidebar-header h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #CBD5E1;
+  margin: 0;
+}
+
+/* ── Live Alert Feed ─────────────────────────────────── */
+.alert-feed-section {
+  border-bottom: 2px solid rgba(239,68,68,0.3);
+  background: rgba(239,68,68,0.04);
+}
+
+.alert-feed-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #EF4444;
+}
+
+.alert-count-badge {
+  margin-left: auto;
+  background: #EF4444;
+  color: white;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.pulse-dot-small {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #EF4444;
+  animation: ws-pulse 1s infinite;
+  display: inline-block;
+}
+
+.alert-feed-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.alert-feed-item {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(239,68,68,0.12);
+  font-size: 0.75rem;
+  animation: slideIn 0.35s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.alert-feed-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.alert-feed-top strong { color: #F1F5F9; font-size: 0.8rem; }
+
+.alert-time { color: #64748B; font-size: 0.7rem; }
+
+.alert-feed-phone {
+  color: #94A3B8;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.alert-feed-addr {
+  color: #CBD5E1;
+  margin-bottom: 2px;
+}
+
+.alert-feed-desc {
+  color: #94A3B8;
+  font-style: italic;
+  font-size: 0.72rem;
+}
+
+/* ── Request cards ────────────────────────────────────── */
+.request-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.text-muted { color: #64748B; font-size: 0.8rem; }
+.loading-hint { padding: 1rem; text-align: center; }
+
+.govt-req-card {
+  background: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.govt-req-card:hover { border-color: #475569; background: #263043; }
+.govt-req-card.selected { border-color: #38BDF8; background: rgba(56,189,248,0.08); }
+
+.govt-req-card.status-pending .req-status-dot { background: #EF4444; }
+.govt-req-card.status-dispatched .req-status-dot { background: #F59E0B; }
+.govt-req-card.status-resolved .req-status-dot { background: #10B981; }
+
+.req-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.req-info { flex: 1; min-width: 0; }
+.req-info strong { font-size: 0.8rem; color: #E2E8F0; display: block; margin-bottom: 2px; }
+.req-info p { font-size: 0.72rem; color: #94A3B8; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.req-meta { display: flex; align-items: center; gap: 0.5rem; }
+
+.req-citizen-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: #94A3B8;
+  margin-bottom: 2px;
+}
+
+.req-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.req-badge.pending { background: rgba(239,68,68,0.2); color: #EF4444; }
+.req-badge.dispatched { background: rgba(245,158,11,0.2); color: #F59E0B; }
+.req-badge.in_progress { background: rgba(59,130,246,0.2); color: #3B82F6; }
+.req-badge.resolved { background: rgba(16,185,129,0.2); color: #10B981; }
+
+.req-time { font-size: 0.68rem; color: #64748B; }
+
+/* ── Dispatch Action Panel ──────────────────────────────── */
+.dispatch-panel {
+  border-top: 1px solid #1E293B;
+  padding: 1rem;
+  background: #0B1422;
+}
+
+.dispatch-panel h4 {
+  font-size: 0.85rem;
+  color: #38BDF8;
+  margin: 0 0 0.6rem 0;
+}
+
+.dispatch-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.dispatch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.dispatch-row svg { flex-shrink: 0; margin-top: 2px; color: #64748B; }
+
+.dispatch-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.btn-block { width: 100%; justify-content: center; }
+
+.resolved-msg {
+  text-align: center;
+  color: #10B981;
+  font-size: 0.8rem;
+  padding: 0.5rem;
+  background: rgba(16,185,129,0.1);
+  border-radius: 6px;
+}
+
+/* ── Algorithm Execution Console ─────────────────────── */
+.algo-console {
+  margin-top: 0.75rem;
+  border: 1px solid #1E3A5F;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #060D18;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.algo-console-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: #0D1E35;
+  border-bottom: 1px solid #1E3A5F;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #38BDF8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.algo-console-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38BDF8;
+  animation: ws-pulse 1.2s infinite;
+}
+
+.algo-console-running {
+  margin-left: auto;
+  font-size: 0.6rem;
+  background: rgba(245,158,11,0.2);
+  color: #F59E0B;
+  border: 1px solid rgba(245,158,11,0.4);
+  border-radius: 4px;
+  padding: 1px 6px;
+  animation: ws-pulse 1s infinite;
+}
+
+.algo-console-done {
+  margin-left: auto;
+  font-size: 0.6rem;
+  background: rgba(16,185,129,0.2);
+  color: #10B981;
+  border: 1px solid rgba(16,185,129,0.4);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.algo-console-body {
+  padding: 0.5rem 0.75rem;
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: #7DD3FC;
+  scrollbar-width: thin;
+  scrollbar-color: #1E3A5F #060D18;
+}
+
+.algo-console-line {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-all;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.algo-waiting {
+  color: #475569;
+  font-style: italic;
+}
+
+/* ── Map ─────────────────────────────────────────────── */
+.govt-map {
+  position: relative;
+  background: #0B0F1A;
+}
+
+.govt-map .leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+}
+
+.map-legend-overlay {
+  position: absolute;
+  bottom: 24px;
+  right: 12px;
+  background: rgba(11,23,42,0.92);
+  border: 1px solid #1E293B;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  backdrop-filter: blur(8px);
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: #CBD5E1;
+}
+
+.ldot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Toast Notifications ─────────────────────────────── */
+.toast-container {
+  position: fixed;
+  top: calc(var(--navbar-height) + 12px);
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.sos-toast {
+  pointer-events: all;
+  background: #0F1729;
+  border: 1.5px solid #EF4444;
+  border-radius: 12px;
+  width: 340px;
+  box-shadow: 0 8px 32px rgba(239,68,68,0.25), 0 2px 8px rgba(0,0,0,0.5);
+  animation: toastIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  overflow: hidden;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px) scale(0.92); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.toast-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background: rgba(239,68,68,0.18);
+  border-bottom: 1px solid rgba(239,68,68,0.25);
+}
+
+.toast-header strong { flex: 1; font-size: 0.8rem; color: #EF4444; letter-spacing: 0.04em; }
+
+.toast-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EF4444;
+  animation: ws-pulse 0.8s infinite;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #64748B;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.toast-close:hover { color: #EF4444; }
+
+.toast-body {
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.toast-citizen {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+.toast-citizen svg { color: #64748B; flex-shrink: 0; }
+.toast-citizen strong { color: #F1F5F9; }
+
+.toast-desc {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  font-style: italic;
+  padding: 0.3rem 0.5rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  border-left: 2px solid #EF4444;
+}
+
+.toast-email {
+  font-size: 0.7rem;
+  color: #64748B;
+  font-family: var(--font-mono);
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .govt-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 350px 1fr;
+  }
+  .govt-sidebar {
+    max-height: 350px;
+    border-right: none;
+    border-bottom: 1px solid #1E293B;
+  }
+  .govt-map { min-height: 450px; }
+  .toast-container { right: 8px; }
+  .sos-toast { width: calc(100vw - 32px); }
+}
